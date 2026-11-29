@@ -57,7 +57,7 @@ const TOTALS = { _T: "total_excl_lulucf_kt", LULUCF: "lulucf_kt", T_LULU: "total
 const OECD = new Set("AUS AUT BEL CAN CHL COL CRI CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ISR ITA JPN KOR LVA LTU LUX MEX NLD NZL NOR POL PRT SVK SVN ESP SWE CHE TUR GBR USA".split(" "));
 // Countries listed in Annex I to the UNFCCC (as amended: Croatia, Czechia, Liechtenstein,
 // Monaco, Slovakia and Slovenia from 1998, Malta from 2010, Cyprus from 2013). The EU is
-// also an Annex I Party. Belarus and Russia are Annex I but not in OECD's table.
+// also an Annex I Party. UNVERIFIED: hand-coded list, not checked against an authoritative UNFCCC list. Belarus and Russia are Annex I but not in OECD's table.
 const ANNEX_I = new Set("AUS AUT BLR BEL BGR CAN HRV CYP CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ITA JPN LVA LIE LTU LUX MLT MCO NLD NZL NOR POL PRT ROU RUS SVK SVN ESP SWE CHE TUR UKR GBR USA".split(" "));
 
 // Country-years whose per-gas values do not add up to the total excluding LULUCF

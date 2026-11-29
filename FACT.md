@@ -18,6 +18,7 @@ out.largestPctCuts=[...both].sort((a,b)=>a.p-b.p).slice(0,5).map(r=>[r.c,r.p]);o
 const us=[val(C,"country_code","USA",1990),val(C,"country_code","USA",2022)];out.usa={latestYear:Math.max(...C.filter(r=>r.country_code=="USA"&&r[T]!=="").map(r=>+r.year)),kt1990:us[0],kt2022:us[1],pct:pct(...us)};
 out.rows={byCountry:C.length,countries:new Set(C.map(r=>r.country_code)).size,aggregates:A.length,oecd:new Set(C.filter(r=>r.oecd_member=="true").map(r=>r.country_code)).size,annexI:new Set(C.filter(r=>r.annex_i=="true").map(r=>r.country_code)).size,other:new Set(C.filter(r=>r.oecd_member=="false"&&r.annex_i=="false").map(r=>r.country_code)).size};
 out.gasWithheldCountryYears=C.filter(r=>r[T]!==""&&r.co2_kt===""&&r.ch4_kt===""&&r.total_excl_lulucf_kt!==""&&["MEX","CRI","RWA","SLB","PER","BGR","POL","ROU","SVN"].includes(r.country_code)).length;
+{const o=A.find(r=>r.area_code=="OECD"&&r.year=="2024");out.oecdGasGap2024Pct=+(100*(1-["co2_kt","ch4_kt","n2o_kt","hfc_kt"].reduce((t,k)=>t+ +o[k],0)/+o[T])).toFixed(2)}
 console.log(JSON.stringify(out));
 EOF
 ```
@@ -25,15 +26,15 @@ EOF
 Output (run 2026-11-29):
 
 ```
-{"aggregates":{"OECD":{"kt1990":15489377,"kt2024":14418511,"pct":-6.9,"status2024":"E"},"OECDE":{"kt1990":5591320,"kt2024":3893890,"pct":-30.4,"status2024":"E"},"EU27_2020":{"kt1990":4859257,"kt2024":3013540,"pct":-38,"status2024":""},"OECDA":{"kt1990":7759180,"kt2024":8099974,"pct":4.4,"status2024":"E"},"OECDSO":{"kt1990":2138878,"kt2024":2424647,"pct":13.4,"status2024":"E"}},"countriesWithBoth":40,"largestCutsMt":[["UKR",-737,-76.5],["DEU",-603,-48.1],["GBR",-409,-52.1],["JPN",-222,-17.5],["FRA",-177,-32.3]],"largestPctCuts":[["UKR",-76.5],["EST",-74.6],["LVA",-63],["ROU",-62.5],["LTU",-61.5]],"largestPctRise":[["TUR",155.3],["CYP",58.4],["ISL",30.3]],"usa":{"latestYear":2022,"kt1990":6536914.68,"kt2022":6343209.33,"pct":-3},"rows":{"byCountry":2578,"countries":93,"aggregates":175,"oecd":38,"annexI":40,"other":47},"gasWithheldCountryYears":115}
+{"aggregates":{"OECD":{"kt1990":15489377,"kt2024":14418511,"pct":-6.9,"status2024":"E"},"OECDE":{"kt1990":5591320,"kt2024":3893890,"pct":-30.4,"status2024":"E"},"EU27_2020":{"kt1990":4859257,"kt2024":3013540,"pct":-38,"status2024":""},"OECDA":{"kt1990":7759180,"kt2024":8099974,"pct":4.4,"status2024":"E"},"OECDSO":{"kt1990":2138878,"kt2024":2424647,"pct":13.4,"status2024":"E"}},"countriesWithBoth":40,"largestCutsMt":[["UKR",-737,-76.5],["DEU",-603,-48.1],["GBR",-409,-52.1],["JPN",-222,-17.5],["FRA",-177,-32.3]],"largestPctCuts":[["UKR",-76.5],["EST",-74.6],["LVA",-63],["ROU",-62.5],["LTU",-61.5]],"largestPctRise":[["TUR",155.3],["CYP",58.4],["ISL",30.3]],"usa":{"latestYear":2022,"kt1990":6536914.68,"kt2022":6343209.33,"pct":-3},"rows":{"byCountry":2578,"countries":93,"aggregates":175,"oecd":38,"annexI":40,"other":47},"gasWithheldCountryYears":115,"oecdGasGap2024Pct":1.52}
 ```
 
 Things to check:
 
 - Against the archive: `archive/air-ghg.csv`, rows `POLLUTANT=GHG`, `MEASURE=_T`, `TIME_PERIOD=1990` and `2024`, for `REF_AREA` OECD, OECDE, OECDA, OECDSO, EU27_2020, UKR, DEU, GBR, TUR, and USA 2022. Values are kt CO2e (`UNIT_MEASURE=T_CO2E`, `UNIT_MULT=3`); the README divides by 1,000 (Mt) or 1,000,000 (billion tonnes).
-- The OECD aggregates are all status `E` (OECD's estimates for missing countries/years are included, e.g. the US for 2023-2024, which OECD's table lacks). The EU27 values are normal (`A`).
-- The 40 countries with both years are 39 Annex I countries (all 40 in the table except the US) plus Kazakhstan. Ukraine's fall mostly reflects the 1990s economic collapse and, since 2022, the war; the README does not attribute causes.
+- The OECD aggregates are all status `E` (OECD's estimates for missing countries/years are included, e.g. the US for 2023-2024, which OECD's table lacks). The EU27 values are normal (`A`). Available country sums support interpreting this as a comparison of the current 38 OECD members. However, the archive does not expose the country-level estimates needed to independently reconcile all 38 members in both 1990 and 2024.
+- The 40 countries with both years comprise 39 countries flagged Annex I in this package (all 40 except the US) plus Kazakhstan. This arithmetic does not establish the causes of changes in emissions.
 - GWP basis AR5: `archive/zGHG.pdf`, "Global Warming Potentials (GWP)" section.
 - Per-gas withholding: pick a row from `GAS_WITHHELD` in `scripts/build.mjs` (e.g. MEX 2022) and confirm in the archive that the `_T` gases add up to the `T_LULU` GHG total, not the `_T` total. Same for EU27_2020 in any year.
-- Annex I list in `scripts/build.mjs` against the UNFCCC's list of Annex I Parties (could not be fetched by script; check in a browser).
+- Annex I classification remains unverified: the build's hand-coded list contains 42 countries, of which 40 occur in the output, but the archive contains no authoritative membership list against which to validate it.
 - Licence: CC BY 4.0 is our licensing choice based on OECD's data terms (https://www.oecd.org/en/about/terms-conditions.html, section 3); it refuses scripts, so check it in a browser.
