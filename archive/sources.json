@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-11-29",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "air-ghg.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ENV.EPI,DSD_AIR_GHG@DF_AIR_GHG,1.0/.A.._T+LULUCF+T_LULU.T_CO2E?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 11929573,
+      "sha256": "8ecb0a2e6140e5b127add74278dbd3fde6548f01e78835827a2ed0f316a19250",
+      "dataflow": "OECD.ENV.EPI:DSD_AIR_GHG@DF_AIR_GHG(1.0)",
+      "rows": 42069
+    },
+    {
+      "name": "air-ghg-structure.xml",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ENV.EPI/DSD_AIR_GHG@DF_AIR_GHG/1.0?references=all",
+      "bytes": 1004195,
+      "sha256": "e6fd93d676ac57848604614a9896512e5937240049d6c20367562c9c27d40029",
+      "dataflow": "OECD.ENV.EPI:DSD_AIR_GHG@DF_AIR_GHG(1.0)"
+    },
+    {
+      "name": "zGHG.pdf",
+      "url": "https://webfs-env.oecd.org/files/zGHG.pdf",
+      "bytes": 279671,
+      "sha256": "30c51bf2044b138503a5bc9e95ad570fef9723307a0ee593713bffd53cdf0f04"
+    }
+  ]
+}

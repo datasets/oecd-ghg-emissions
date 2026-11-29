@@ -1,0 +1,308 @@
+{
+  "name": "oecd-ghg-emissions",
+  "title": "Greenhouse Gas Emissions from National Inventories (UNFCCC, via OECD)",
+  "description": "Official national greenhouse gas inventories, by country and year, as republished by the OECD (Environment Statistics, dataflow Air emissions - Greenhouse gas emissions Inventories) from the 2026 national inventory submissions to the UNFCCC. Total emissions excluding and including land use, land-use change and forestry (LULUCF), net LULUCF, and the main gases (CO2, CH4, N2O, HFCs, PFCs, SF6, NF3), in thousand tonnes of CO2-equivalent using IPCC AR5 global warming potentials. 93 countries: all 38 OECD members and 40 of the 42 countries in Annex I to the UNFCCC (Belarus and Russia are not in OECD's table), 1990-2024 for most Annex I countries; plus sparse series for other countries. OECD and EU27 aggregates in a second table. Kyoto base years and targets are not included. Frozen snapshot of 29 November 2026. Source: OECD, from UNFCCC national inventories. Package licence: CC BY 4.0; see the licensing assessment in the README (Source and licence) and archive/PROVENANCE.md.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International: package licence selected by the publisher. Our assessment is that OECD's data terms permit reuse and redistribution with attribution; this is not a quotation of an explicit CC BY 4.0 designation for this source table. See https://www.oecd.org/en/about/terms-conditions.html and archive/PROVENANCE.md. Credit: OECD Environment Statistics, from national inventory submissions to the UNFCCC.",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD Environment Statistics, Air emissions - Greenhouse gas emissions Inventories (OECD Data Explorer dataflow OECD.ENV.EPI:DSD_AIR_GHG@DF_AIR_GHG)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ENV.EPI/DSD_AIR_GHG@DF_AIR_GHG/latest"
+    },
+    {
+      "title": "OECD database documentation: GHG emissions (data sources, AR5 GWPs, country notes)",
+      "path": "https://webfs-env.oecd.org/files/zGHG.pdf"
+    },
+    {
+      "title": "UNFCCC National Inventory Submissions 2026 (OECD's source for Annex I countries)",
+      "path": "https://unfccc.int/ghg-inventories-annex-i-parties/2026"
+    },
+    {
+      "title": "OECD Data Explorer (browse the same table)",
+      "path": "https://data-explorer.oecd.org/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-11-29"
+  },
+  "status": "structured",
+  "resources": [
+    {
+      "path": "data/by-country.csv",
+      "name": "by-country",
+      "title": "Greenhouse gas emissions by country and year: totals excluding and including LULUCF, LULUCF, and by gas (kt CO2e)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code (OECD REF_AREA code)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name, as given in OECD's data."
+          },
+          {
+            "name": "oecd_member",
+            "type": "boolean",
+            "description": "true for the 38 OECD member countries (2026)."
+          },
+          {
+            "name": "annex_i",
+            "type": "boolean",
+            "description": "true for countries listed in Annex I to the UNFCCC (as amended). Annex I Parties report annual inventories in the CRT format; other countries' figures come from less frequent national reports or, for Israel and Korea, OECD questionnaires."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of the emissions."
+          },
+          {
+            "name": "total_excl_lulucf_kt",
+            "type": "number",
+            "description": "Total greenhouse gas emissions excluding land use, land-use change and forestry (LULUCF), kt CO2e (OECD measure _T, pollutant GHG). Empty where OECD has no figure.",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "lulucf_kt",
+            "type": "number",
+            "description": "Net emissions (+) or removals (-) from land use, land-use change and forestry (LULUCF), all gases, kt CO2e (OECD measure LULUCF). Negative means the land absorbed more than it emitted.",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "total_incl_lulucf_kt",
+            "type": "number",
+            "description": "Total greenhouse gas emissions including LULUCF (net), kt CO2e (OECD measure T_LULU). Equals total_excl_lulucf_kt + lulucf_kt (checked at build, within 0.1%).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "co2_kt",
+            "type": "number",
+            "description": "Carbon dioxide, excluding LULUCF, kt CO2e (OECD measure _T, pollutant CO2). Indirect CO2 excluded. Empty where OECD has no figure or where per-gas values were left out (see README).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "ch4_kt",
+            "type": "number",
+            "description": "Methane, excluding LULUCF, kt CO2e (pollutant CH4).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "n2o_kt",
+            "type": "number",
+            "description": "Nitrous oxide, excluding LULUCF, kt CO2e (pollutant N2O).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "hfc_kt",
+            "type": "number",
+            "description": "Hydrofluorocarbons, excluding LULUCF, kt CO2e (pollutant HFC).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "pfc_kt",
+            "type": "number",
+            "description": "Perfluorocarbons, kt CO2e (pollutant PFC).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "sf6_kt",
+            "type": "number",
+            "description": "Sulphur hexafluoride, kt CO2e (pollutant SF6).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "nf3_kt",
+            "type": "number",
+            "description": "Nitrogen trifluoride, kt CO2e (pollutant NF3).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "hfc_pfc_unspecified_kt",
+            "type": "number",
+            "description": "Unspecified mix of HFCs and PFCs, kt CO2e (pollutant HFC_PFC_NSP), as reported by some countries.",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/aggregates.csv",
+      "name": "aggregates",
+      "title": "Greenhouse gas emissions for the OECD, its three regions and the EU27, by year (kt CO2e)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "OECD area code: OECD (all 38 members), OECDA (OECD America), OECDE (OECD Europe), OECDSO (OECD Asia Oceania), EU27_2020 (European Union, 27 countries)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area name, as given in OECD's data."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of the emissions."
+          },
+          {
+            "name": "total_excl_lulucf_kt",
+            "type": "number",
+            "description": "Total greenhouse gas emissions excluding land use, land-use change and forestry (LULUCF), kt CO2e (OECD measure _T, pollutant GHG). Empty where OECD has no figure.",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "lulucf_kt",
+            "type": "number",
+            "description": "Net emissions (+) or removals (-) from land use, land-use change and forestry (LULUCF), all gases, kt CO2e (OECD measure LULUCF). Negative means the land absorbed more than it emitted.",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "total_incl_lulucf_kt",
+            "type": "number",
+            "description": "Total greenhouse gas emissions including LULUCF (net), kt CO2e (OECD measure T_LULU). Equals total_excl_lulucf_kt + lulucf_kt (checked at build, within 0.1%).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "co2_kt",
+            "type": "number",
+            "description": "Carbon dioxide, excluding LULUCF, kt CO2e (OECD measure _T, pollutant CO2). Indirect CO2 excluded. Empty where OECD has no figure or where per-gas values were left out (see README).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "ch4_kt",
+            "type": "number",
+            "description": "Methane, excluding LULUCF, kt CO2e (pollutant CH4).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "n2o_kt",
+            "type": "number",
+            "description": "Nitrous oxide, excluding LULUCF, kt CO2e (pollutant N2O).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "hfc_kt",
+            "type": "number",
+            "description": "Hydrofluorocarbons, excluding LULUCF, kt CO2e (pollutant HFC).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "pfc_kt",
+            "type": "number",
+            "description": "Perfluorocarbons, kt CO2e (pollutant PFC).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "sf6_kt",
+            "type": "number",
+            "description": "Sulphur hexafluoride, kt CO2e (pollutant SF6).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "nf3_kt",
+            "type": "number",
+            "description": "Nitrogen trifluoride, kt CO2e (pollutant NF3).",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "hfc_pfc_unspecified_kt",
+            "type": "number",
+            "description": "Unspecified mix of HFCs and PFCs, kt CO2e (pollutant HFC_PFC_NSP), as reported by some countries.",
+            "unit": "thousand tonnes CO2-equivalent (kt CO2e, AR5 GWP-100)"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "OECD observation status: E estimated (every value for the four OECD aggregates; OECD includes its own estimates for missing countries and years), empty for a normal value."
+          }
+        ],
+        "primaryKey": [
+          "area_code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "oecd-regions-total",
+      "title": "Total greenhouse gas emissions excluding LULUCF, OECD regions and EU27, 1990-2024 (kt CO2e)",
+      "resources": [
+        "aggregates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.year >= 1990 && isValid(datum.total_excl_lulucf_kt) && datum.total_excl_lulucf_kt !== ''"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.75
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "total_excl_lulucf_kt",
+            "type": "quantitative",
+            "axis": {
+              "title": "kt CO2e, excluding LULUCF"
+            }
+          },
+          "color": {
+            "field": "area",
+            "type": "nominal",
+            "title": null
+          },
+          "tooltip": [
+            {
+              "field": "area",
+              "type": "nominal"
+            },
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "total_excl_lulucf_kt",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "kt CO2e excl. LULUCF"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
