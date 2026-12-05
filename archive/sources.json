@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-11-29",
+  "retrieved": "2026-12-05",
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
   "files": [
     {
@@ -13,8 +13,8 @@
     {
       "name": "air-ghg-structure.xml",
       "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ENV.EPI/DSD_AIR_GHG@DF_AIR_GHG/1.0?references=all",
-      "bytes": 1004195,
-      "sha256": "e6fd93d676ac57848604614a9896512e5937240049d6c20367562c9c27d40029",
+      "bytes": 1004196,
+      "sha256": "5f0679a105409ee5107b47b27ee9325852175430e42abadaaabb68bf055c2f57",
       "dataflow": "OECD.ENV.EPI:DSD_AIR_GHG@DF_AIR_GHG(1.0)"
     },
     {

@@ -1,0 +1,48 @@
+# Re-fetches OECD greenhouse gas emissions from national inventories from the OECD Data Explorer SDMX API and rebuilds data/*.csv.
+# Runs quarterly (16th of Jan, Apr, Jul, Oct) (UTC) to catch a new OECD release. When the data changed it pushes a review
+# branch and opens an issue instead of committing to main, because the README and
+# datapackage.json quote dated figures. The fetch uses curl (OECD answers Node's fetch
+# with HTTP 500), waits 15 s between requests and retries on 429/500; it fails loudly on
+# any HTTP error, and the build fails, and nothing is pushed, if the structure or checks change.
+# Pattern: https://github.com/datasets/plastic-waste-by-country
+name: update
+on:
+  schedule:
+    - cron: "37 5 16 1,4,7,10 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch OECD data
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: If the data changed, push a review branch and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          branch="refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/ archive/
+          git commit -m "Rebuild from new OECD data"
+          git push origin "$branch"
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "New OECD data on $branch" --body "The scheduled refresh found changed OECD data and pushed it to \`$branch\`. Before merging: update README.md (lede, figures, caveats), the datapackage.json description and view descriptions, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
