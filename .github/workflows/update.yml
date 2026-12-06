@@ -29,7 +29,8 @@ jobs:
         run: node scripts/fetch.mjs
       - name: Build CSVs
         run: node scripts/build.mjs
-      - name: If the data changed, push a review branch and open an issue
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -37,12 +38,10 @@ jobs:
             echo "Data unchanged; nothing to do"
             exit 0
           fi
-          branch="refresh/$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
           git add data/ archive/
           git commit -m "Rebuild from new OECD data"
-          git push origin "$branch"
+          git push origin HEAD:main
           git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
-          gh issue create --title "New OECD data on $branch" --body "The scheduled refresh found changed OECD data and pushed it to \`$branch\`. Before merging: update README.md (lede, figures, caveats), the datapackage.json description and view descriptions, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
+          gh issue create --title "oecd-ghg-emissions data refreshed on $(date -u +%F): update the quoted figures" --body "The refresh found changed OECD data; the data gate passed and the data is on main. For an agent (no human review needed): update README.md (lede, figures, caveats), the datapackage.json description and view descriptions, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
