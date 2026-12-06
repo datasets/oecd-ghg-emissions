@@ -1,7 +1,7 @@
 # Re-fetches OECD greenhouse gas emissions from national inventories from the OECD Data Explorer SDMX API and rebuilds data/*.csv.
-# Runs quarterly (16th of Jan, Apr, Jul, Oct) (UTC) to catch a new OECD release. When the data changed it pushes a review
-# branch and opens an issue instead of committing to main, because the README and
-# datapackage.json quote dated figures. The fetch uses curl (OECD answers Node's fetch
+# Runs quarterly (16th of Jan, Apr, Jul, Oct) (UTC) to catch a new OECD release. When the data changed it passes the
+# data gate (datasets/datapressr) and is committed to main; an issue flags the quoted figures in the README and
+# datapackage.json for an agent to update. The fetch uses curl (OECD answers Node's fetch
 # with HTTP 500), waits 15 s between requests and retries on 429/500; it fails loudly on
 # any HTTP error, and the build fails, and nothing is pushed, if the structure or checks change.
 # Pattern: https://github.com/datasets/plastic-waste-by-country
