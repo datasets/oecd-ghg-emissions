@@ -1,7 +1,7 @@
 {
   "name": "oecd-ghg-emissions",
-  "title": "Greenhouse Gas Emissions from National Inventories (UNFCCC, via OECD)",
-  "description": "Official national greenhouse gas inventories, by country and year, as republished by the OECD (Environment Statistics, dataflow Air emissions - Greenhouse gas emissions Inventories) by OECD. OECD identifies the 2026 UNFCCC national inventory submissions as its source for Annex I countries and OECD Annual Quality Assurance questionnaires for Indonesia, Israel and Korea. Total emissions excluding and including land use, land-use change and forestry (LULUCF), net LULUCF, and the main gases (CO2, CH4, N2O, HFCs, PFCs, SF6, NF3), in thousand tonnes of CO2-equivalent using IPCC AR5 global warming potentials. 93 countries: all 38 OECD members and 40 of the 42 countries in Annex I to the UNFCCC (Belarus and Russia are not in OECD's table), 1990-2024 for most Annex I countries; plus series of varying lengths and completeness for other countries. OECD and EU27 aggregates in a second table. Kyoto base years and targets are not included. Snapshot of 29 November 2026, refreshed on a schedule. Source: OECD, compiled from UNFCCC national inventories and OECD questionnaires. Package licence: CC BY 4.0; see the licensing assessment in the README (Source and licence) and archive/PROVENANCE.md.",
+  "title": "National Greenhouse Gas Inventories via OECD",
+  "description": "Annual greenhouse gas inventories and OECD questionnaire data by country and gas, including totals with and without land use. Values use thousand tonnes of CO2-equivalent and IPCC AR5 warming potentials. Most Annex I series cover 1990–2024; other coverage varies.",
   "licenses": [
     {
       "name": "CC-BY-4.0",

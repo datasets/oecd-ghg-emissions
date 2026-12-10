@@ -1,3 +1,7 @@
+Annual greenhouse gas inventories and OECD questionnaire data by country and gas, including totals with and without land use. Values use thousand tonnes of CO2-equivalent and IPCC AR5 warming potentials. Most Annex I series cover 1990–2024; other coverage varies.
+
+## Coverage and sources
+
 Official national greenhouse gas inventories, by country and year: total emissions excluding and including land use, land-use change and forestry (LULUCF), net LULUCF, and emissions by gas (CO2, methane, nitrous oxide and the F-gases), in thousand tonnes of CO2-equivalent. These are the figures countries report to the UN climate convention (UNFCCC), as compiled and republished by the OECD. OECD identifies the 2026 UNFCCC national inventory submissions as its source for Annex I countries and OECD Annual Quality Assurance questionnaires for Indonesia, Israel and Korea. They cover all 38 OECD members and 40 of the 42 countries in Annex I to the convention, most of them for 1990-2024, plus 47 other countries with series of varying lengths and completeness. Two tidy tables: one by country, and one for the OECD, its three regions and the EU27. Source: OECD, compiled from UNFCCC national inventories and OECD questionnaires. Package licence: CC BY 4.0; see Source and licence.
 
 This is a snapshot of OECD's table as retrieved on 29 November 2026 (OECD release of July 2026); updated quarterly (see Upkeep).
