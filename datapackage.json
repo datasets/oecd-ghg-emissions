@@ -1,7 +1,7 @@
 {
   "name": "oecd-ghg-emissions",
-  "title": "National Greenhouse Gas Inventories via OECD",
-  "description": "Annual greenhouse gas inventories and OECD questionnaire data by country and gas, including totals with and without land use. Values use thousand tonnes of CO2-equivalent and IPCC AR5 warming potentials. Most Annex I series cover 1990–2024; other coverage varies.",
+  "title": "Greenhouse Gas Emissions by Country (OECD)",
+  "description": "Rich countries emit only 7% less greenhouse gas than in 1990: Europe has cut its emissions by 30%, while North America's and Asia-Pacific's have risen. Official national emissions inventories by country and gas since 1990, for 93 countries, from the OECD.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -247,59 +247,88 @@
   "views": [
     {
       "name": "oecd-regions-total",
-      "title": "Total greenhouse gas emissions excluding LULUCF, OECD regions and EU27, 1990-2024 (kt CO2e)",
+      "title": "Europe has cut its greenhouse gas emissions by 30% since 1990; the Americas have not",
+      "description": "Total greenhouse gas emissions excluding land use and forestry, OECD member countries by region. OECD Europe fell from 5.6 to 3.9 billion tonnes; OECD Americas rose 4%, Asia and Oceania 13%.",
       "resources": [
         "aggregates"
       ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 340,
+        "height": 360,
         "transform": [
           {
-            "filter": "datum.year >= 1990 && isValid(datum.total_excl_lulucf_kt) && datum.total_excl_lulucf_kt !== ''"
+            "filter": "datum.year >= 1990 && isValid(datum.total_excl_lulucf_kt) && datum.total_excl_lulucf_kt !== '' && (datum.area_code === 'OECDA' || datum.area_code === 'OECDE' || datum.area_code === 'OECDSO')"
+          },
+          {
+            "calculate": "datum.total_excl_lulucf_kt / 1e6",
+            "as": "bn_t"
+          },
+          {
+            "calculate": "datum.area_code === 'OECDE' ? 'OECD Europe' : datum.area_code === 'OECDA' ? 'OECD Americas' : 'OECD Asia and Oceania'",
+            "as": "Region"
           }
         ],
         "mark": {
-          "type": "line",
-          "strokeWidth": 1.75
+          "type": "line"
         },
         "encoding": {
           "x": {
             "field": "year",
             "type": "quantitative",
+            "scale": {
+              "domain": [
+                1990,
+                2024
+              ],
+              "nice": false
+            },
             "axis": {
               "title": null,
-              "format": "d"
+              "format": "d",
+              "tickCount": 8
             }
           },
           "y": {
-            "field": "total_excl_lulucf_kt",
+            "field": "bn_t",
             "type": "quantitative",
             "axis": {
-              "title": "kt CO2e, excluding LULUCF"
+              "title": "Billion tonnes of CO2-equivalent"
             }
           },
           "color": {
-            "field": "area",
+            "field": "Region",
             "type": "nominal",
-            "title": null
+            "title": null,
+            "scale": {
+              "domain": [
+                "OECD Europe",
+                "OECD Americas",
+                "OECD Asia and Oceania"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d",
+                "#c4c8ce"
+              ]
+            },
+            "legend": {
+              "orient": "top-right"
+            }
           },
           "tooltip": [
             {
-              "field": "area",
-              "type": "nominal"
+              "field": "Region"
             },
             {
               "field": "year",
-              "type": "quantitative",
+              "title": "Year",
               "format": "d"
             },
             {
-              "field": "total_excl_lulucf_kt",
-              "type": "quantitative",
-              "format": ",.0f",
-              "title": "kt CO2e excl. LULUCF"
+              "field": "bn_t",
+              "title": "Billion tonnes CO2e",
+              "format": ".2f"
             }
           ]
         }

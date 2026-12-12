@@ -1,4 +1,4 @@
-Annual greenhouse gas inventories and OECD questionnaire data by country and gas, including totals with and without land use. Values use thousand tonnes of CO2-equivalent and IPCC AR5 warming potentials. Most Annex I series cover 1990–2024; other coverage varies.
+Rich countries emit only 7% less greenhouse gas than in 1990: Europe has cut its emissions by 30%, while North America's and Asia-Pacific's have risen. Official national emissions inventories by country and gas since 1990, for 93 countries, from the OECD.
 
 ## Coverage and sources
 
