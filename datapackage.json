@@ -1,7 +1,7 @@
 {
   "name": "oecd-ghg-emissions",
   "title": "Greenhouse Gas Emissions by Country (OECD)",
-  "description": "Rich countries emit only 7% less greenhouse gas than in 1990: Europe has cut its emissions by 30%, while North America's and Asia-Pacific's have risen. Official national emissions inventories by country and gas since 1990, for 93 countries, from the OECD.",
+  "description": "Rich countries emit only 7% less greenhouse gas than in 1990: Europe has cut its emissions by 30%, while those of its members in the Americas and Asia-Pacific have risen. Official national emissions inventories by country and gas since 1990, for 93 countries, from the OECD.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
