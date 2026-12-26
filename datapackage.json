@@ -313,7 +313,8 @@
               ]
             },
             "legend": {
-              "orient": "top-right"
+              "orient": "bottom",
+              "columns": 2
             }
           },
           "tooltip": [
